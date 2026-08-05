@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Turma de Desenvolvimento Web 2026</title>
+  
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --bg-page: #a8e6cf;
+      --bg-hero: #e0f9f1;
+      --card-html: #ffd54f;
+      --card-css: #4db6ac;
+      --card-js: #ff4081;
+      --text-main: #2d3436;
+      --text-muted: #636e72;
+      --white: #ffffff;
+      --btn-gradient: linear-gradient(45deg, #ff6b6b, #845ef7);
+      --shadow-soft: 0 10px 30px rgba(0, 0, 0, 0.08);
+      --shadow-hover: 0 15px 40px rgba(0, 0, 0, 0.15);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Fredoka', sans-serif;
+      background-color: var(--bg-page);
+      color: var(--text-main);
+      line-height: 1.6;
+      overflow-x: hidden;
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
+    }
+
+    /* CAPA / HERO */
+    .hero {
+      background-color: var(--bg-hero);
+      margin: 1.5rem;
+      padding: 3.5rem 1.5rem;
+      border-radius: 35px;
+      text-align: center;
+      box-shadow: var(--shadow-soft);
+    }
+
+    .hero h1 {
+      font-size: clamp(2rem, 5vw, 3rem);
+      font-weight: 700;
+      margin-bottom: 1rem;
+      background: linear-gradient(45deg, #ff4081, #ffd54f, #4db6ac);
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+      color: transparent;
+    }
+
+    .hero p {
+      font-size: clamp(1rem, 2.5vw, 1.2rem);
+      color: var(--text-muted);
+      max-width: 700px;
+      margin: 0 auto 2rem;
+    }
+
+    .btn-action {
+      display: inline-block;
+      padding: 0.875rem 2rem;
+      background: var(--btn-gradient);
+      color: var(--white);
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 1.1rem;
+      border-radius: 50px;
+      box-shadow: 0 5px 15px rgba(132, 94, 247, 0.3);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      border: none;
+      cursor: pointer;
+      width: 100%;
+      max-width: 280px;
+    }
+
+    .btn-action:hover {
+      transform: translateY(-4px) scale(1.03);
+      box-shadow: 0 8px 25px rgba(132, 94, 247, 0.4);
+    }
+
+    /* CONTEÚDO E CARDS */
+    .container {
+      width: 100%;
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 1.5rem;
+      flex: 1;
+    }
+
+    .section-title {
+      text-align: center;
+      font-size: clamp(1.5rem, 4vw, 2.2rem);
+      margin-bottom: 2rem;
+      color: #ff6b6b;
+    }
+
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1.5rem;
+      justify-items: center;
+    }
+
+    .card {
+      background-color: var(--white);
+      border-radius: 25px;
+      padding: 2rem 1.5rem;
+      width: 100%;
+      text-align: center;
+      box-shadow: var(--shadow-soft);
+      border: 4px solid transparent;
+      transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275), box-shadow 0.4s ease;
+      cursor: default;
+    }
+
+    .card:hover {
+      transform: translateY(-10px) scale(1.02);
+      box-shadow: var(--shadow-hover);
+    }
+
+    .card-icon {
+      font-size: 3.5rem;
+      margin-bottom: 1rem;
+      display: block;
+      transition: transform 0.3s ease;
+    }
+
+    .card:hover .card-icon {
+      transform: scale(1.15) rotate(6deg);
+    }
+
+    .card h3 {
+      font-size: 1.35rem;
+      margin-bottom: 0.75rem;
+      font-weight: 600;
+    }
+
+    .card p {
+      color: var(--text-muted);
+      font-size: 0.95rem;
+    }
+
+    .card.html { border-color: var(--card-html); }
+    .card.html .card-icon { color: var(--card-html); }
+    .card.html h3 { color: #f57c00; }
+
+    .card.css { border-color: var(--card-css); }
+    .card.css .card-icon { color: var(--card-css); }
+    .card.css h3 { color: #00796b; }
+
+    .card.js { border-color: var(--card-js); }
+    .card.js .card-icon { color: var(--card-js); }
+    .card.js h3 { color: #c2185b; }
+
+    /* RODAPÉ RESPONSIVO */
+    footer {
+      background: linear-gradient(135deg, #ff6b6b, #845ef7, #4db6ac);
+      color: var(--white);
+      padding: 2rem 1.5rem;
+      border-radius: 30px 30px 0 0;
+      margin-top: 2.5rem;
+      text-align: center;
+    }
+
+    .footer-content {
+      max-width: 800px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+      align-items: center;
+    }
+
+    .students-list {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 0.5rem 1rem;
+      list-style: none;
+      font-size: 0.95rem;
+    }
+
+    .students-list li {
+      background: rgba(255, 255, 255, 0.2);
+      padding: 0.25rem 0.75rem;
+      border-radius: 15px;
+      backdrop-filter: blur(4px);
+    }
+
+    .footer-date {
+      font-size: 0.875rem;
+      opacity: 0.9;
+      font-weight: 600;
+    }
+
+    /* AJUSTES PARA TELAS PEQUENAS (MOBILE) */
+    @media (max-width: 600px) {
+      .hero {
+        margin: 0.75rem;
+        padding: 2.5rem 1rem;
+        border-radius: 25px;
+      }
+
+      .container {
+        padding: 1rem;
+      }
+
+      .card {
+        padding: 1.5rem 1rem;
+      }
+
+      footer {
+        border-radius: 20px 20px 0 0;
+        padding: 1.5rem 1rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- CAPA PRINCIPAL -->
+  <header class="hero">
+    <h1>Turma DevFull 2026</h1>
+    <p>
+      Bem-vindos ao nosso espaço lúdico de aprendizado!
+      Abaixo você encontra os principais módulos que transformarão suas ideias em códigos incríveis.
+    </p>
+    <button class="btn-action" onclick="scrollToModules()">Começar a Explorar</button>
+  </header>
+
+  <!-- MÓDULOS (CARDS) -->
+  <main class="container" id="modules">
+    <h2 class="section-title">Principais Módulos do Curso</h2>
+    
+    <div class="cards-grid">
+      <article class="card html">
+        <span class="card-icon">🧱</span>
+        <h3>Módulo 1: HTML</h3>
+        <p>A estrutura de tudo! Vamos criar a base sólida de qualquer site usando os elementos semânticos do HTML5.</p>
+      </article>
+
+      <article class="card css">
+        <span class="card-icon">🎨</span>
+        <h3>Módulo 2: CSS</h3>
+        <p>Dando vida e cor! Vamos dominar layouts, cores, fontes e criar designs que se adaptam a qualquer tela.</p>
+      </article>
+
+      <article class="card js">
+        <span class="card-icon">⚡</span>
+        <h3>Módulo 3: JavaScript</h3>
+        <p>O cérebro do site! Vamos aprender a lógica para adicionar interatividade, animações e dinamismo às páginas.</p>
+      </article>
+    </div>
+  </main>
+
+  <!-- RODAPÉ COM INTEGRANTES E DATA AUTOMÁTICA -->
+  <footer>
+    <div class="footer-content">
+      <p><strong>Integrantes da Turma:</strong></p>
+      <ul class="students-list">
+        <li>Ana Silva</li>
+        <li>Bruno Costa</li>
+        <li>Carla Dias</li>
+        <li>Diego Lima</li>
+        <li>Fernanda Souza</li>
+      </ul>
+      <p class="footer-date" id="current-date"></p>
+    </div>
+  </footer>
+
+  <!-- SCRIPT JS -->
+  <script>
+    function scrollToModules() {
+      const modulesSection = document.getElementById('modules');
+      modulesSection.scrollIntoView({ behavior: 'smooth' });
+    }
+
+    // Insere a data atual formatada no rodapé
+    document.addEventListener('DOMContentLoaded', () => {
+      const dateElement = document.getElementById('current-date');
+      const today = new Date();
+      
+      const options = { 
+        weekday: 'long', 
+        year: 'numeric', 
+        month: 'long', 
+        day: 'numeric' 
+      };
+      
+      const formattedDate = today.toLocaleDateString('pt-BR', options);
+      // Capitaliza a primeira letra do dia da semana
+      dateElement.textContent = `Acesso em: ${formattedDate.charAt(0).toUpperCase() + formattedDate.slice(1)}`;
+    });
+  </script>
+
+</body>
+</html>
